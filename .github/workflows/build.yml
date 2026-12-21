@@ -10,16 +10,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Show repo files
         run: ls -la && ls -la source assets
-      - name: Install 3DS libraries and download tools
+      - name: Install libraries
         run: |
           dkp-pacman -Sy --noconfirm --needed 3ds-dev
           apt-get update && apt-get install -y wget unzip make
+      - name: Get makerom and bannertool
+        run: |
           mkdir -p tools/bin && cd tools/bin
-          wget -q https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.18.4/makerom-v0.18.4-ubuntu_x86_64.zip -O makerom.zip
-          unzip -o -q makerom.zip
-          wget -q https://github.com/Steveice10/bannertool/releases/download/1.2.0/bannertool.zip -O bannertool.zip
-          unzip -o -q bannertool.zip -d bt
-          cp bt/linux-x86_64/bannertool .
+          wget https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.18/makerom-v0.18-ubuntu_x86_64.zip -O makerom.zip
+          unzip -o makerom.zip makerom
+          wget https://github.com/diasurgical/bannertool/releases/download/1.2.0/bannertool.zip -O bannertool.zip
+          unzip -o -j bannertool.zip linux-x86_64/bannertool
           chmod +x makerom bannertool
       - name: Build
         run: make cia && make
